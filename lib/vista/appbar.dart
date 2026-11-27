@@ -1,9 +1,18 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:emulador/estilo.dart';
 
-AppBar appBar(String){
-  return AppBar(title: Text(widget.title),
-        ),
-        drawer: _drawer(),
-        body: _tabview(),
-        bottomNavigationBar: _tabs();
+AppBar appbar(BuildContext context, String title) {
+  return AppBar(
+    backgroundColor: Estilo.colorVerdeFuerte,
+    foregroundColor: Estilo.colorBlancoSuave,
+    title: Text(title),
+    actions: [
+      IconButton(
+        icon: Icon(Icons.person),
+        onPressed: () {
+          Navigator.pushNamed(context,'/login');
+        }
+      ),
+    ],
+  );
 }

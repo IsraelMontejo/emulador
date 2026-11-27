@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+
+class Estilo {
+  static final colorLilaClasico = Color(0xFFC8A2C8);
+  static final colorVerdeFuerte = Color(0xFF378C2A);
+  static final colorVerdeLima = Color(0xFF6FBF1F);
+  static final colorMarronRojizo = Color(0xFF591B2B);
+  static final colorAmarilloMostaza = Color(0xFFF2AE2E);
+  static final colorBlancoSuave = Color(0xFFF6F3F5);
+
+  static final TextStyle textoTitulo = TextStyle(
+    fontSize: 30,
+    // fontFamily: 'Tipografia', // descomentar una vez descargada y puesta la Tipografia...
+  );
+
+  static final TextStyle textoNormal = TextStyle(
+    fontSize: 20,
+    color: colorBlancoSuave,
+     fontFamily: 'RobotoFlex',
+     fontWeight: FontWeight.bold
+  );
+
+  static final TextStyle textoChico = TextStyle(
+    fontSize: 16,
+    color: colorBlancoSuave.withAlpha(200),
+    fontFamily: 'RobotoFlex',
+  );
+
+  static final TextStyle textoPrecio = TextStyle(
+    fontSize: 18,
+    color: colorAmarilloMostaza,
+     fontFamily: 'RobotoFlex',
+  );
+
+  static final ButtonStyle estiloBoton = ButtonStyle(
+    iconSize: WidgetStatePropertyAll(30),
+    iconColor: WidgetStatePropertyAll(colorBlancoSuave),
+    backgroundColor: WidgetStatePropertyAll(colorVerdeLima),
+  );
+}

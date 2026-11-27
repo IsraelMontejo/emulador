@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import "package:emulador/modelo/categoria.dart";
+import 'package:emulador/estilo.dart';
+import 'package:emulador/modelo/categoria.dart';
+import 'package:emulador/vista/appbar.dart';
+import 'package:emulador/vista/view_acerca_de.dart';
 import 'package:emulador/vista/view_categoria.dart';
-import 'package:emulador/vista/view_categorias.dart';
-
+import 'package:emulador/vista/view_login.dart';
+import 'package:emulador/modelo/sesion.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,17 +17,14 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        //###############
-
-      ),
-      //home: const MyHomePage(title: 'La Mercadita'),
+      debugShowCheckedModeBanner: false,
+      title: 'La Mercadita',
       initialRoute: '/',
       routes: {
-        '/': (context) => MyHomePage(title: 'La Mercadita'),
-        '/categorias': (context) => view_categorias(title: "Mercadita"), 
-      }
+        '/': (context) => const MyHomePage(title: 'La Mercadita'),
+        '/acerca': (context) => const ViewAcercaDe(),
+        '/login': (context) => const ViewLogin(),
+      },
     );
   }
 }
@@ -39,82 +39,130 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  List<Categoria> categorias = Categoria.all();
+  // Lista predeterminada de categorías para invitados
+  List<Categoria> categoriasGuest = Categoria.all();
+
+  // Parte 2: Categorías que se muestran al iniciar sesión
+  List<Categoria> get _categoriasActuales {
+    if (Sesion.logueado) {
+      return [
+        Categoria(id: 1, nombre: "Productos", color: 0xFFF2AE2E),
+        Categoria(id: 2, nombre: "Productor", color: 0xFFF2AE2E),
+        Categoria(id: 3, nombre: "Categorías", color: 0xFFF2AE2E),
+      ];
+    } else {
+      return categoriasGuest;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    List<Categoria> listaCategorias = _categoriasActuales;
+
     return DefaultTabController(
-      length: categorias.length,
+      key: ValueKey(Sesion.logueado), // Fuerza el rediseño del TabController al cambiar la sesión
+      length: listaCategorias.length,
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.title),
-        ),
+        backgroundColor: Estilo.colorMarronRojizo,
+        appBar: appbar(context, widget.title),
         drawer: _drawer(),
-        body: _tabview(),
-        bottomNavigationBar: _tabs(),
+        body: _tabview(listaCategorias),
+        bottomNavigationBar: _tabs(listaCategorias),
       ),
     );
   }
 
-  TabBarView _tabview() {
+  TabBarView _tabview(List<Categoria> lista) {
     List<Widget> views = List.empty(growable: true);
-    for (Categoria c in categorias) {
+    for (Categoria c in lista) {
       views.add(ViewCategoria(c: c));
     }
 
     return TabBarView(children: views);
   }
 
-  TabBar _tabs() {
+  TabBar _tabs(List<Categoria> lista) {
     List<Tab> tabs = List.empty(growable: true);
-    for (Categoria c in categorias) {
+    for (Categoria c in lista) {
       tabs.add(
         Tab(
-          child: Text(c.nombre, style: TextStyle(color: Color(c.color))),
+          child: Text(
+            c.nombre,
+            style: TextStyle(
+              color: Color(c.color),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
       );
     }
-
-    return TabBar(tabs: tabs);
+    bool esLogueado = Sesion.logueado;
+    return TabBar(
+      isScrollable: !esLogueado,
+      tabAlignment: esLogueado ? TabAlignment.fill : TabAlignment.start,
+      indicatorColor: Estilo.colorAmarilloMostaza,
+      indicatorSize: TabBarIndicatorSize.label,
+      indicatorPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+      dividerColor: Colors.transparent,
+      tabs: tabs,
+    );
   }
 
-  Drawer _drawer(){
-    /*
-      el drawer es una menu que se desliza para ver mas opcciones 
-      y se pone en blanco antes de agregarle mas cosas
-     */
+  Drawer _drawer() {
     return Drawer(
-      //backgroundColor: Color(RedoTextIntent), color del fondo
-      child: Column(children: [_drawerHeader(), _opcion1()],),);
+      backgroundColor: Estilo.colorBlancoSuave,
+      child: Column(
+        children: [
+          _drawerHeader(),
+          _opcionAcercaDe(),
+          _opcionSesion(),
+        ],
+      ),
+    );
   }
 
-/*
- * para insatalar las fuentes que no sean predeterminadas se debe de 
- * descargar desde google fonts,
- *  se debe de guardar dentro de la carpeta assets y 
- * el unico archivo que importa es el archivo ttf(la fuente que se va a isntalar)
- * 
- * 
- * para ponerlo en el proyecto se debe de ir al archivo pubspec 
- * y descomentar el ejemplo de las fuentes que tiene el archivo 
- * se hace igual que el icono 
- */
-
-  /*
-    este drawerheader sirve para hacer una linea de separacion entre el cuerpo y el contenido 
-   */
-  DrawerHeader _drawerHeader(){
+  DrawerHeader _drawerHeader() {
     return DrawerHeader(
       child: ListTile(
-        leading: Image.asset('assets/icon.png'),
-        title: Text("xd"),
-      )
-        );
+        leading: SizedBox(
+          width: 40,
+          height: 40,
+          child: Image.asset(
+            'assets/icon.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+        title: Text("La Mercadita", style: Estilo.textoNormal),
+      ),
+    );
   }
 
-  Widget _opcion1(){
-    return ListTile(leading: Icon(Icons.settings), title: Text('amateur'));
+  Widget _opcionAcercaDe() {
+    return ListTile(
+      leading: const Icon(Icons.info),
+      title: const Text('Acerca de'),
+      onTap: () {
+        Navigator.pushNamed(context, '/acerca');
+      },
+    );
+  }
+
+  Widget _opcionSesion() {
+    return ListTile(
+      leading: Icon(Sesion.logueado ? Icons.logout : Icons.person),
+      title: Text(Sesion.logueado ? 'Cerrar sesión' : 'Iniciar sesión'),
+      onTap: () async {
+        if (Sesion.logueado) {
+          setState(() {
+            Sesion.cambiarEstado(false);
+          });
+          Navigator.pop(context);
+        } else {
+          Navigator.pop(context);
+          await Navigator.pushNamed(context, '/login');
+          setState(() {}); // Actualiza las 3 pestañas al regresar del login
+        }
+      },
+    );
   }
 }
-
-//#####################################
-//docs.flutter.dev navegar por rutas
