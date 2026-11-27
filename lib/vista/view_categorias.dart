@@ -1,4 +1,4 @@
-import 'package:emulador/modelo/categoria.dart';
+import 'package:mercadita_4b/modelo/categoria.dart';
 import 'package:flutter/material.dart';
 
 class ViewCategorias extends StatefulWidget {

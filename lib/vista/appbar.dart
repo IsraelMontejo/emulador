@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:emulador/estilo.dart';
+import 'package:mercadita_4b/estilo.dart';
 
 AppBar appbar(BuildContext context, String title) {
   return AppBar(

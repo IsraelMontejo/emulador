@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:emulador/estilo.dart';
-import 'package:emulador/modelo/categoria.dart';
-import 'package:emulador/modelo/producto.dart';
-import 'package:emulador/vista/item_producto.dart';
+import 'package:mercadita_4b/estilo.dart';
+import 'package:mercadita_4b/modelo/categoria.dart';
+import 'package:mercadita_4b/modelo/producto.dart';
+import 'package:mercadita_4b/vista/item_producto.dart';
 
 class ViewCategoria extends StatefulWidget {
   const ViewCategoria({super.key, required this.c});

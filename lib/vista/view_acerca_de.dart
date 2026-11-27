@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:emulador/estilo.dart';
-import 'package:emulador/vista/appbar.dart';
+import 'package:mercadita_4b/estilo.dart';
+import 'package:mercadita_4b/vista/appbar.dart';
 
 class ViewAcercaDe extends StatelessWidget {
   const ViewAcercaDe({super.key});

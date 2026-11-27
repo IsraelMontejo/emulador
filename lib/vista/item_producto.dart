@@ -1,7 +1,7 @@
 // lib/vista/item_producto.dart
 import 'package:flutter/material.dart';
-import 'package:emulador/estilo.dart';
-import 'package:emulador/modelo/producto.dart';
+import 'package:mercadita_4b/estilo.dart';
+import 'package:mercadita_4b/modelo/producto.dart';
 
 class ItemProducto extends StatefulWidget {
   final Producto producto;

@@ -1,5 +1,5 @@
 // lib/datos_prueba.dart
-import 'package:emulador/modelo/producto.dart';
+import 'package:mercadita_4b/modelo/producto.dart';
 
 final Map<String, String> usuariosPrueba = {
   'angel': '123456',

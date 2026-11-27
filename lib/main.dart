@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:emulador/estilo.dart';
-import 'package:emulador/modelo/categoria.dart';
-import 'package:emulador/vista/appbar.dart';
-import 'package:emulador/vista/view_acerca_de.dart';
-import 'package:emulador/vista/view_categoria.dart';
-import 'package:emulador/vista/view_login.dart';
-import 'package:emulador/modelo/sesion.dart';
+import 'package:mercadita_4b/estilo.dart';
+import 'package:mercadita_4b/modelo/categoria.dart';
+import 'package:mercadita_4b/vista/appbar.dart';
+import 'package:mercadita_4b/vista/view_acerca_de.dart';
+import 'package:mercadita_4b/vista/view_categoria.dart';
+import 'package:mercadita_4b/vista/view_login.dart';
+import 'package:mercadita_4b/modelo/sesion.dart';
 
 void main() {
   runApp(const MyApp());
@@ -46,9 +46,9 @@ class _MyHomePageState extends State<MyHomePage> {
   List<Categoria> get _categoriasActuales {
     if (Sesion.logueado) {
       return [
-        Categoria(id: 1, nombre: "Productos", color: 0xFFF2AE2E),
-        Categoria(id: 2, nombre: "Productor", color: 0xFFF2AE2E),
-        Categoria(id: 3, nombre: "Categorías", color: 0xFFF2AE2E),
+        Categoria(id: 1, nombre: "Medicina", color: 0xFFF2AE2E, descripcion: "Medicina tradicional"),
+        Categoria(id: 2, nombre: "Artesanias", color: 0xFFF2AE2E, descripcion: "Artesanias hechas a mano"),
+        Categoria(id: 3, nombre: "Textiles", color: 0xFFF2AE2E, descripcion: "Bordados"),
       ];
     } else {
       return categoriasGuest;

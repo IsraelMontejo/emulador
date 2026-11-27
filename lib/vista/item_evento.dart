@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:emulador/modelo/evento.dart';
+import 'package:mercadita_4b/modelo/evento.dart';
 
 class ItemEvento extends StatefulWidget {
   final Evento evento;
